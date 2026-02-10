@@ -1,0 +1,123 @@
+{
+  "kind": "build_request",
+  "title": "Make Our Journey, Why I Love You, and Love Letter sections editable (photos + text)",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-8",
+      "text": "Add an in-page editing mode that allows the user to edit content for the following sections directly in the UI: (1) Our Journey / “Moments with You” photo gallery (photos and captions), (2) “Why I Love You” (exactly 4 cards: title + text), and (3) “A Letter for You” (multi-paragraph letter text).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "I wanted the why I love you section, the our journey section and the love letter section to be editable , so that I can add my photos and text"
+        ]
+      },
+      "acceptanceCriteria": [
+        "There is a clear UI control to enter/exit an edit mode (e.g., an “Edit” button).",
+        "When edit mode is enabled, the user can modify the photo gallery items (image + caption), the 4 love-reason cards (title + body text), and the love letter paragraphs.",
+        "When edit mode is disabled, the page renders in a clean “view” presentation matching the existing design direction (pastel theme, floating motifs).",
+        "The “Why I Love You” section still renders exactly 4 cards in view mode."
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Implement photo editing for the Our Journey / “Moments with You” gallery: allow the user to replace each gallery image using either (a) an image URL input or (b) local file upload via a file picker; and allow editing each image caption.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "so that I can add my photos and text"
+        ]
+      },
+      "acceptanceCriteria": [
+        "In edit mode, each existing gallery tile provides controls to change the image and edit the caption.",
+        "If a user selects a local image file, the app displays a preview and uses it in view mode after saving.",
+        "If a user provides an image URL, the app uses that URL in view mode after saving.",
+        "The gallery remains responsive and retains rounded corners/soft shadows for updated images."
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "text": "Implement text editing for the “Why I Love You” section: provide inputs to edit the title and text for each of the 4 cards, and save changes from the UI.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "the why I love you section ... to be editable"
+        ]
+      },
+      "acceptanceCriteria": [
+        "In edit mode, each of the 4 cards has editable fields for title and body text.",
+        "Edits are reflected immediately in the rendered card preview (or after clicking Save).",
+        "In view mode, the section renders with the updated content and preserves the existing card layout and styling."
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "text": "Implement text editing for the Love Letter section: allow editing of the letter content as multiple paragraphs (add, remove, and reorder paragraphs), and save changes from the UI.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "the love letter section to be editable"
+        ]
+      },
+      "acceptanceCriteria": [
+        "In edit mode, the user can edit the text of existing paragraphs.",
+        "In edit mode, the user can add a new paragraph and delete an existing paragraph.",
+        "In edit mode, the user can reorder paragraphs (move up/down is acceptable).",
+        "In view mode, the love letter renders the updated paragraphs using the existing “stationery/paper” styling."
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "text": "Persist the user’s edits for the editable sections on the client so that changes are still present after a page refresh in the same browser.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "so that I can add my photos and text"
+        ]
+      },
+      "acceptanceCriteria": [
+        "After editing and saving, a full page refresh retains the updated gallery images/captions, love reasons, and love letter content.",
+        "Provide a visible “Reset to defaults” action that restores the original built-in content for all editable sections."
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not edit files under frontend/src/components/ui (shadcn UI components are read-only and must be composed).",
+    "Do not edit frontend immutable hook entrypoints (frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useActor.ts, frontend/src/main.tsx).",
+    "Backend must remain a single Motoko actor; do not introduce additional backend services or databases."
+  ],
+  "nonGoals": [
+    "Implementing multi-user accounts, sharing links, or syncing edits across devices/browsers.",
+    "Adding Internet Identity authentication requirements for editing.",
+    "Storing uploaded photos or edited content in the Motoko backend."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [],
+    "goalsToRemove": [],
+    "preferencesToAdd": [],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}

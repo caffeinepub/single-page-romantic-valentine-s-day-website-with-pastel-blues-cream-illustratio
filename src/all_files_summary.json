@@ -1,0 +1,22 @@
+{
+  "backend/main.mo": "Minimal Motoko actor with no functionality.",
+  "feature_evidence.json": "Report mapping implemented features to affected frontend files and related metadata.",
+  "frontend-file-summaries.txt": "Text file containing human‑written summaries for all major frontend files.",
+  "frontend/index.css": "Tailwind base theme defining OKLCH color variables and dark mode tokens.",
+  "frontend/index.html": "HTML entry point loading Google Fonts and bootstrapping the React app.",
+  "frontend/src/App.tsx": "Main React app rendering hero, gallery, love reasons, and letter sections with edit mode support.",
+  "frontend/src/components/editing/EditableGallery.tsx": "Editable photo gallery supporting file uploads, URL input, and caption updates.",
+  "frontend/src/components/editing/EditableLoveLetter.tsx": "Component for viewing or editing a multi‑paragraph love letter with controls to add, delete, and reorder paragraphs.",
+  "frontend/src/components/editing/EditableLoveReasons.tsx": "Component that displays or edits a list of love reasons, allowing title and text changes for each reason.",
+  "frontend/src/components/editing/EditModeToolbar.tsx": "Toolbar providing edit, save, cancel, and reset actions with confirmation dialog.",
+  "frontend/src/content/editableDefaults.ts": "Defines interfaces and default values for gallery items, love reasons, and the love letter text.",
+  "frontend/src/hooks/useActor.ts": "Hook that creates and manages an authenticated or anonymous backend actor, refreshing dependent queries on change.",
+  "frontend/src/hooks/useEditableSections.ts": "Manages editable content state with local storage, edit mode handling, normalization, and reset functionality.",
+  "frontend/src/hooks/useFileDataUrl.ts": "Hook for validating images and converting them to data URLs with loading and error tracking.",
+  "frontend/src/hooks/useInternetIdentity.ts": "Provides Internet Identity authentication context, including login, logout, stored identity loading, and status tracking.",
+  "frontend/src/hooks/useLocalStorageState.ts": "Hook for persisting state to localStorage with versioning and reset support.",
+  "frontend/src/index.css": "Global Tailwind setup and custom pastel‑themed styles for layout, components, and typography.",
+  "frontend/src/main.tsx": "Bootstraps the React app, wrapping it with React Query and an Internet Identity provider before rendering App.",
+  "frontend/tailwind.config.js": "Configures Tailwind with custom pastel colors, typography, animations, and container settings for the project's Valentine-themed design.",
+  "project_state.json": "Stores the project's state, version, summary, and a list of implemented Valentine-themed page features."
+}

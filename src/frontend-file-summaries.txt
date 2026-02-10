@@ -1,0 +1,14 @@
+{
+  "frontend/src/App.tsx": "Main Valentine's Day app with editable sections (gallery, love reasons, love letter) using client-side persistence and in-page edit mode with toolbar.",
+  "frontend/src/index.css": "Complete styling system with OKLCH pastel color palette (light blue, powder blue, cream), whimsical Pacifico heading font, Quicksand body font, floating animations with reduced-motion support, and custom component styles for all sections.",
+  "frontend/index.html": "HTML entry point with updated title and Google Fonts preconnect/import for Pacifico and Quicksand fonts.",
+  "frontend/tailwind.config.js": "Tailwind configuration extended with custom Valentine's pastel colors, heading/body font families, floating animation keyframes, and soft shadow utilities.",
+  "frontend/src/content/editableDefaults.ts": "Defines default content for gallery items, love reasons (4 cards), and love letter paragraphs with TypeScript interfaces.",
+  "frontend/src/hooks/useLocalStorageState.ts": "Custom hook for persisting state to localStorage with versioning and safe JSON parsing/fallback.",
+  "frontend/src/hooks/useFileDataUrl.ts": "Hook to convert selected image files to data URLs with validation for file type and size (max 5MB).",
+  "frontend/src/hooks/useEditableSections.ts": "Main state management hook for edit mode, draft/saved content, and actions (save, cancel, reset) with love reasons normalization to exactly 4 items.",
+  "frontend/src/components/editing/EditModeToolbar.tsx": "Fixed toolbar with Edit/Save/Cancel buttons and Reset confirmation dialog using AlertDialog component.",
+  "frontend/src/components/editing/EditableGallery.tsx": "Gallery component supporting view and edit modes with file upload, URL input, and caption editing for each photo.",
+  "frontend/src/components/editing/EditableLoveReasons.tsx": "Component for editing exactly 4 love reason cards with title and text fields in edit mode, preserving card layout in view mode.",
+  "frontend/src/components/editing/EditableLoveLetter.tsx": "Love letter editor with add/delete/reorder paragraph controls in edit mode, maintaining stationery styling in view mode."
+}

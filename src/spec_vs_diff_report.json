@@ -1,0 +1,44 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-10T10:45:07.387Z",
+  "summary": "Diff adds an in-page edit mode with a fixed toolbar (Edit/Save/Cancel + Reset), editable components for the gallery (file upload + URL + captions), love reasons (title + text for 4 cards), and love letter (multi-paragraph add/delete/reorder), plus client-side persistence via localStorage and defaults/reset handling.",
+  "missing_requirements": [],
+  "hallucinated_features": [
+    {
+      "description": "Image file validation and size limit (5MB) for uploaded gallery images.",
+      "reason": "REQ-9 requires local file upload + preview, but does not specify type/size validation constraints or a maximum upload size.",
+      "evidence": [
+        "frontend/src/hooks/useFileDataUrl.ts"
+      ]
+    },
+    {
+      "description": "Versioned localStorage storage format (version field + migration gating).",
+      "reason": "REQ-12 requires persistence across refresh and a reset-to-defaults action, but does not require versioning of stored data.",
+      "evidence": [
+        "frontend/src/hooks/useLocalStorageState.ts"
+      ]
+    },
+    {
+      "description": "Reset confirmation modal dialog before restoring defaults.",
+      "reason": "REQ-12 requires a visible “Reset to defaults” action, but does not require confirmation UX.",
+      "evidence": [
+        "frontend/src/components/editing/EditModeToolbar.tsx"
+      ]
+    }
+  ],
+  "confidence": 0.72,
+  "changed_files": [
+    "frontend-file-summaries.txt",
+    "frontend/src/App.tsx",
+    "frontend/src/components/editing/EditModeToolbar.tsx",
+    "frontend/src/components/editing/EditableGallery.tsx",
+    "frontend/src/components/editing/EditableLoveLetter.tsx",
+    "frontend/src/components/editing/EditableLoveReasons.tsx",
+    "frontend/src/content/editableDefaults.ts",
+    "frontend/src/hooks/useEditableSections.ts",
+    "frontend/src/hooks/useFileDataUrl.ts",
+    "frontend/src/hooks/useLocalStorageState.ts",
+    "project_state.json"
+  ]
+}

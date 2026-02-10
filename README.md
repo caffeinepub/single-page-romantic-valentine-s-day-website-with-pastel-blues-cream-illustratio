@@ -1,2 +1,3 @@
-# single-page-romantic-valentine-s-day-website-with-pastel-blues-cream-illustratio
-Exported from Caffeine project: Single-page romantic Valentine’s Day website with pastel blues/cream, illustrations, and gentle animations
+## 
+
+To run app build and run docker image: `docker build -t app . docker run -it --network host app`

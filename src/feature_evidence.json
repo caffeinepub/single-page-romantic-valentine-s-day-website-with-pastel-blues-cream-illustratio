@@ -1,0 +1,106 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-add-an-in-page-editing-mode-that-allows-the-user-to-edit-content-for-the-following-sections-directly-in-the-ui-1-our-journey-moments-with-you-photo-gallery-photos-and-captions-2-why-i-love-you-exactly-4-cards-title-text-and-3-a-letter-for-you-multi-paragraph-letter-text",
+      "featureTitle": "Add an in-page editing mode that allows the user to edit content for the following sections directly in the UI: (1) Our Journey / “Moments with You” photo gallery (photos and captions), (2) “Why I Love You” (exactly 4 cards: title + text), and (3) “A Letter for You” (multi-paragraph letter text).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/editing/EditModeToolbar.tsx",
+        "frontend/src/content/editableDefaults.ts",
+        "frontend/src/hooks/useEditableSections.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-photo-editing-for-the-our-journey-moments-with-you-gallery-allow-the-user-to-replace-each-gallery-image-using-either-a-an-image-url-input-or-b-local-file-upload-via-a-file-picker-and-allow-editing-each-image-caption",
+      "featureTitle": "Implement photo editing for the Our Journey / “Moments with You” gallery: allow the user to replace each gallery image using either (a) an image URL input or (b) local file upload via a file picker; and allow editing each image caption.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/editing/EditableGallery.tsx",
+        "frontend/src/hooks/useFileDataUrl.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-9"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-text-editing-for-the-why-i-love-you-section-provide-inputs-to-edit-the-title-and-text-for-each-of-the-4-cards-and-save-changes-from-the-ui",
+      "featureTitle": "Implement text editing for the “Why I Love You” section: provide inputs to edit the title and text for each of the 4 cards, and save changes from the UI.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/editing/EditableLoveReasons.tsx",
+        "frontend/src/hooks/useEditableSections.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-10"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-text-editing-for-the-love-letter-section-allow-editing-of-the-letter-content-as-multiple-paragraphs-add-remove-and-reorder-paragraphs-and-save-changes-from-the-ui",
+      "featureTitle": "Implement text editing for the Love Letter section: allow editing of the letter content as multiple paragraphs (add, remove, and reorder paragraphs), and save changes from the UI.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/editing/EditableLoveLetter.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-11"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-persist-the-user-s-edits-for-the-editable-sections-on-the-client-so-that-changes-are-still-present-after-a-page-refresh-in-the-same-browser",
+      "featureTitle": "Persist the user’s edits for the editable sections on the client so that changes are still present after a page refresh in the same browser.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/editing/EditModeToolbar.tsx",
+        "frontend/src/hooks/useEditableSections.ts",
+        "frontend/src/hooks/useLocalStorageState.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-12"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

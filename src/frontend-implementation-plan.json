@@ -1,0 +1,149 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Client-side editable Moments gallery, Why I Love You cards, and Love Letter with persistence",
+  "requirements": [
+    {
+      "id": "REQ-8",
+      "summary": "Add an in-page edit mode to directly edit Moments gallery, Why I Love You (4 cards), and Love Letter sections within the existing UI.",
+      "acceptanceCriteria": [
+        "There is a clear UI control to enter/exit an edit mode (e.g., an “Edit” button).",
+        "When edit mode is enabled, the user can modify the photo gallery items (image + caption), the 4 love-reason cards (title + body text), and the love letter paragraphs.",
+        "When edit mode is disabled, the page renders in a clean “view” presentation matching the existing design direction (pastel theme, floating motifs).",
+        "The “Why I Love You” section still renders exactly 4 cards in view mode."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/content/editableDefaults.ts",
+          "operation": "create",
+          "description": "Add built-in default content for Moments gallery (images + captions), Why I Love You (exactly 4 cards), and Love Letter (paragraph array) so the app can initialize and also reset to defaults."
+        },
+        {
+          "path": "frontend/src/hooks/useEditableSections.ts",
+          "operation": "create",
+          "description": "Create a hook to manage editMode state, draft vs saved content, and shared actions (enter edit, cancel, save). This hook should also ensure the Why I Love You array is always normalized to exactly 4 items."
+        },
+        {
+          "path": "frontend/src/components/editing/EditModeToolbar.tsx",
+          "operation": "create",
+          "description": "Add a toolbar component that provides visible controls to enter/exit edit mode and to Save/Cancel while preserving the existing pastel look and not introducing new routes. Use the shadcn-ui Button component for actions; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/editing/EditableSections.tsx",
+          "operation": "create",
+          "description": "Add a composed component that renders the three editable sections in either view mode or edit mode, delegating to specialized editors for gallery, reasons, and letter, while keeping the existing section structure and decorative elements."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Refactor the existing hardcoded arrays into state sourced from the new defaults + persistence hook, wire in the EditModeToolbar, and render the Moments/Reasons/Letter via the new editable section components so edit mode is in-page and view mode stays clean. Continue using the existing shadcn-ui Button import for primary actions; verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Support photo replacement in the Moments gallery via image URL or local file upload, plus caption editing with preview and responsive styling.",
+      "acceptanceCriteria": [
+        "In edit mode, each existing gallery tile provides controls to change the image and edit the caption.",
+        "If a user selects a local image file, the app displays a preview and uses it in view mode after saving.",
+        "If a user provides an image URL, the app uses that URL in view mode after saving.",
+        "The gallery remains responsive and retains rounded corners/soft shadows for updated images."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/editing/EditableGallery.tsx",
+          "operation": "create",
+          "description": "Implement an editable gallery that, in edit mode, shows per-tile controls for caption editing plus either an image URL input or file picker. Handle local files by generating a data URL for preview and saving that value into the client-saved content. In view mode, reuse the existing gallery markup/classes (photo-gallery/photo-card/etc.) so responsiveness and rounded/shadow styling remain unchanged."
+        },
+        {
+          "path": "frontend/src/hooks/useFileDataUrl.ts",
+          "operation": "create",
+          "description": "Add a small helper hook/utility to convert a selected local image File into a data URL for immediate preview and for storing as client-persisted content, including basic validation (image types) and error handling UI state."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the Moments with You section to render from persisted gallery items and route edit interactions (URL/file + captions) through the editable gallery component, ensuring saved changes are used in view mode."
+        }
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "summary": "Enable editing of the 4 Why I Love You cards (title + body) and save updates while preserving the existing card layout and count.",
+      "acceptanceCriteria": [
+        "In edit mode, each of the 4 cards has editable fields for title and body text.",
+        "Edits are reflected immediately in the rendered card preview (or after clicking Save).",
+        "In view mode, the section renders with the updated content and preserves the existing card layout and styling."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/editing/EditableLoveReasons.tsx",
+          "operation": "create",
+          "description": "Implement an editor for the Why I Love You section that renders exactly 4 card editors (title + body). Provide a simple live preview within the existing card layout or update the card content on Save. Ensure view mode uses the existing love-cards-grid/love-card structure and styling."
+        },
+        {
+          "path": "frontend/src/hooks/useEditableSections.ts",
+          "operation": "modify",
+          "description": "Add/confirm normalization logic that guarantees the love reasons array always persists and renders as exactly 4 items (pad with defaults if missing, truncate if extra)."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Replace the hardcoded loveReasons array usage with the persisted editable data and render via the editable love reasons component so updates display in view mode with the same layout."
+        }
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "summary": "Enable Love Letter editing as multiple paragraphs with add/remove and reorder controls, while preserving stationery styling in view mode.",
+      "acceptanceCriteria": [
+        "In edit mode, the user can edit the text of existing paragraphs.",
+        "In edit mode, the user can add a new paragraph and delete an existing paragraph.",
+        "In edit mode, the user can reorder paragraphs (move up/down is acceptable).",
+        "In view mode, the love letter renders the updated paragraphs using the existing “stationery/paper” styling."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/editing/EditableLoveLetter.tsx",
+          "operation": "create",
+          "description": "Implement an editable Love Letter editor that supports editing paragraph text, adding new paragraphs, deleting paragraphs, and reordering via move up/down controls. In view mode, render paragraphs using the existing love-letter and letter-paragraph classes to preserve stationery styling."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the Love Letter section to read from persisted paragraph data and render via the editable love letter component, maintaining the existing section structure and decorative styling."
+        }
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "summary": "Persist all edits in the same browser using client-side storage and provide a visible Reset to defaults action.",
+      "acceptanceCriteria": [
+        "After editing and saving, a full page refresh retains the updated gallery images/captions, love reasons, and love letter content.",
+        "Provide a visible “Reset to defaults” action that restores the original built-in content for all editable sections."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useLocalStorageState.ts",
+          "operation": "create",
+          "description": "Create a reusable hook to read/write JSON state to localStorage with versioning and safe fallback to defaults on parse errors."
+        },
+        {
+          "path": "frontend/src/hooks/useEditableSections.ts",
+          "operation": "modify",
+          "description": "Use the localStorage hook to persist the saved content for gallery/reasons/letter and expose a Reset to defaults action that clears/restores all editable sections back to the built-in defaults."
+        },
+        {
+          "path": "frontend/src/components/editing/EditModeToolbar.tsx",
+          "operation": "modify",
+          "description": "Add a visible “Reset to defaults” action in the toolbar (with a lightweight confirmation affordance) that triggers the reset behavior. Use the shadcn-ui Button component for the action; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Ensure Save commits draft state to persisted storage, Cancel discards drafts, and a full page refresh hydrates from localStorage so view mode shows the saved content without requiring backend storage."
+        }
+      ]
+    }
+  ]
+}
